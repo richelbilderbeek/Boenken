@@ -1,5 +1,5 @@
 # Check links on the 2nd day of the month.
-# 2nd as the first letter of this repo is the 2nd letter in the alphabet.
+# 2nd as the first letter of the game name (Boenken) is the 2nd letter in the alphabet.
 on:
   push:
   pull_request:
