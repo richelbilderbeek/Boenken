@@ -45,12 +45,13 @@ jobs:
         run: |
           ./boenken_test
 
-      - name: Measure code coverage
+      - name: Measure code coverage, fail if below 100%
         run: |
           pip install gcovr
-          gcovr --root . --exclude '.*_test\.cpp' --exclude '.*moc_.*' --exclude '.*qrc_.*' --exclude '.*ui_.*' --print-summary --xml coverage.xml
+          gcovr --root . --exclude '.*_test\.cpp' --exclude '.*moc_.*' --exclude '.*qrc_.*' --exclude '.*ui_.*' --exclude '.*\.moc' --exclude-noncode-lines --print-summary --xml coverage.xml --fail-under-line 100
 
       - name: Upload code coverage to Codecov
+        if: always()
         uses: codecov/codecov-action@v5
         with:
           files: coverage.xml

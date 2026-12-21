@@ -45,12 +45,6 @@ struct Sprite
   ///Every sprite must be drawn to the screen
   virtual void Draw(QPainter& painter) const;
 
-  ///Obtain the version of this class
-  static std::string GetVersion() noexcept;
-
-  ///Obtain the version history of this class
-  static std::vector<std::string> GetVersionHistory() noexcept;
-
   ///Sets the arena size,
   ///that is Sprite::m_maxx and Sprite::m_maxy.
   ///SpriteBall::SetGoalPoles defines the vertical

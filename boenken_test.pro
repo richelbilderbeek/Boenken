@@ -16,7 +16,6 @@ DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000
 }
 
 SOURCES += \
-    boenkencontrols.cpp \
     qtboenkenarenadialog.cpp \
     qtboenkencontrolsdialog.cpp \
     qtboenkengame.cpp \

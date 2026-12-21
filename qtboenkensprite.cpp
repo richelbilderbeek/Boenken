@@ -49,20 +49,6 @@ void ribi::bnkn::Sprite::Draw(QPainter& painter) const
   painter.drawPixmap(this->rect(),this->pixmap());
 }
 
-std::string ribi::bnkn::Sprite::GetVersion() noexcept
-{
-  return "1.1";
-}
-
-std::vector<std::string> ribi::bnkn::Sprite::GetVersionHistory() noexcept
-{
-  return
-  {
-    "2010-xx-xx: version 1.0: initial version",
-    "2013-04-30: added testing, fixed bug in GetAngle"
-  };
-}
-
 bool ribi::bnkn::IsCollision(const Sprite& p1, const Sprite& p2) noexcept
 {
   const double dx = p2.getX() - p1.getX();

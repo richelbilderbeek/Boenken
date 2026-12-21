@@ -39,8 +39,6 @@ struct Controls
   std::vector<std::string> m_names;
 };
 
-std::ostream& operator<<(std::ostream& os, const Controls& c) noexcept;
-
 } //~namespace bnkn
 } //~namespace ribi
 
