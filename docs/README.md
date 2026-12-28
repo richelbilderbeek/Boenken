@@ -5,7 +5,7 @@ and one of [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games
 
 ![Boenken](boenken.png)
 
-- [Play Boenken in your browser](play.md)
+- [Play Boenken in your browser](play.md) or at [itch.io](https://richelbilderbeek.itch.io/boenken)
 - [Download the Windows version](https://richelbilderbeek.github.io/Boenken/boenken_windows.zip):
   unzip it and run `boenken.exe`
 
