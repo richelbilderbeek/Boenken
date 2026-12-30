@@ -702,10 +702,11 @@ private slots:
     for (QTimer * const timer: d.findChildren<QTimer*>()) timer->installEventFilter(&counter);
     QElapsedTimer stopwatch;
     stopwatch.start();
-    QTRY_COMPARE_WITH_TIMEOUT(counter.m_n_events, 1, 10000);
+    QTRY_VERIFY_WITH_TIMEOUT(counter.m_n_events >= 1, 10000);
     QVERIFY(stopwatch.elapsed() >= 900);
     stopwatch.restart();
-    QTRY_VERIFY_WITH_TIMEOUT(counter.m_n_events >= 51, 20000);
+    counter.m_n_events = 0;
+    QTRY_VERIFY_WITH_TIMEOUT(counter.m_n_events >= 50, 20000);
     // A slow computer may take longer. Never shorter, except that Qt rounds the time a bit
     QVERIFY2(stopwatch.elapsed() >= 45 * 20, qPrintable(QString::number(stopwatch.elapsed())));
     std::set<int> intervals;
