@@ -24,6 +24,8 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 #include "qtboenkencontrolsdialog.h"
 
+#include <memory>
+
 
 #include <QKeySequence>
 
@@ -33,7 +35,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 ribi::bnkn::QtControlsDialog::QtControlsDialog(QWidget *parent)
   : QtHideAndShowDialog(parent),
-    ui(new Ui::QtBoenkenControlsDialog),
+    ui(std::make_unique<Ui::QtBoenkenControlsDialog>()),
     m_keys_accel{},
     m_keys_turn{}
 {
@@ -71,10 +73,8 @@ ribi::bnkn::QtControlsDialog::QtControlsDialog(QWidget *parent)
   showKeys();
 }
 
-ribi::bnkn::QtControlsDialog::~QtControlsDialog() noexcept
-{
-  delete ui;
-}
+//Defined here, as only here the complete type of the user interface is known
+ribi::bnkn::QtControlsDialog::~QtControlsDialog() noexcept = default;
 
 void ribi::bnkn::QtControlsDialog::showKeys() noexcept
 {
@@ -111,7 +111,7 @@ void ribi::bnkn::QtControlsDialog::onTurn2() noexcept
 
 void ribi::bnkn::QtControlsDialog::AskKey(int& key) noexcept
 {
-  QtPressKeyDialog * const d{new QtPressKeyDialog(this)};
+  QtPressKeyDialog * const d{std::make_unique<QtPressKeyDialog>(this).release()};
   d->setAttribute(Qt::WA_DeleteOnClose);
   this->ShowChild(d, [this, d, &key]()
     {

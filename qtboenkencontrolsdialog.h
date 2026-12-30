@@ -22,6 +22,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 #ifndef QTBOENKENCONTROLSDIALOG_H
 #define QTBOENKENCONTROLSDIALOG_H
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -57,7 +58,7 @@ public:
   bnkn::Controls GetControls() const noexcept;
 
 private:
-  Ui::QtBoenkenControlsDialog *ui;
+  std::unique_ptr<Ui::QtBoenkenControlsDialog> ui;
   std::vector<int> m_keys_accel;
   std::vector<int> m_keys_turn;
 

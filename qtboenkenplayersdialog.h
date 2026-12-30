@@ -24,6 +24,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 
 
+#include <memory>
 #include "qthideandshowdialog.h"
 
 
@@ -49,7 +50,7 @@ public:
   ~QtPlayersDialog() noexcept;
 
 private:
-  Ui::QtBoenkenPlayersDialog *ui;
+  std::unique_ptr<Ui::QtBoenkenPlayersDialog> ui;
 };
 
 } //~namespace bnkn

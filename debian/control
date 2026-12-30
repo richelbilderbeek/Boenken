@@ -1,0 +1,20 @@
+Source: boenken
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13), qt6-base-dev
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/Boenken/
+Vcs-Git: https://github.com/richelbilderbeek/Boenken.git
+Vcs-Browser: https://github.com/richelbilderbeek/Boenken
+Rules-Requires-Root: no
+
+Package: boenken
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Recommends: qt6-qpa-plugins, qt6-wayland
+Description: two-player game that is a mix between soccer and billiards
+ Each player controls a ball and tries to push the green ball
+ into the goal of the other player.
+ .
+ A player can only accelerate and turn right.

@@ -12,6 +12,7 @@ on:
       - "**.pri"
       - "**.qrc"
       - "**.ui"
+      - docs/requirements.md
   pull_request:
     paths:
       - .github/workflows/check_build.yaml
@@ -21,6 +22,7 @@ on:
       - "**.pri"
       - "**.qrc"
       - "**.ui"
+      - docs/requirements.md
   workflow_dispatch:
 
 jobs:
@@ -32,7 +34,7 @@ jobs:
       - name: Install Qt and other dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y qt6-base-dev qt6-multimedia-dev libgl1-mesa-dev
+          sudo apt-get install -y qt6-base-dev qt6-multimedia-dev libgl1-mesa-dev openbox wmctrl xauth xvfb
 
       - name: Build the tests, with code coverage
         run: |
@@ -45,13 +47,27 @@ jobs:
         run: |
           ./boenken_test
 
+      # The tests do not use main.cpp: run the game itself to measure it
+      - name: Build the game, with code coverage
+        run: |
+          qmake6 "CONFIG+=debug" "QMAKE_CXXFLAGS+=--coverage" "QMAKE_LFLAGS+=--coverage" Boenken.pro
+          make --silent -j$(nproc)
+
+      - name: Start the game and close its window, after which it must stop normally
+        run: xvfb-run --auto-servernum ./scripts/start_and_close_game.sh ./boenken "Boenkenulator"
+
+      # Exclude the branches in which an assert fails: these cannot happen.
+      # Exclude the branches that the compiler adds for when a library throws
+      # an exception, for example when out of memory: tests cannot cause these
       - name: Measure code coverage, fail if below 100%
         run: |
           pip install gcovr
-          gcovr --root . --exclude '.*_test\.cpp' --exclude '.*moc_.*' --exclude '.*qrc_.*' --exclude '.*ui_.*' --exclude '.*\.moc' --exclude-noncode-lines --print-summary --xml coverage.xml --fail-under-line 100
+          gcovr --root . --exclude '.*_test\.cpp' --exclude '.*moc_.*' --exclude '.*qrc_.*' --exclude '.*ui_.*' --exclude '.*\.moc' --exclude-noncode-lines --exclude-throw-branches --exclude-branches-by-pattern '.*(assert|&& ".*")\(?.*' --print-summary --xml coverage.xml --fail-under-line 100 --fail-under-branch 100
 
+      # 'main' and 'develop' are at the same commit and Codecov puts a commit
+      # at only one branch: do not upload for 'develop', so that it is 'main'
       - name: Upload code coverage to Codecov
-        if: always()
+        if: always() && github.ref_name != 'develop'
         uses: codecov/codecov-action@v5
         with:
           files: coverage.xml

@@ -1,0 +1,113 @@
+/* The theme of the website matches the theme of the game:
+   the gradient of the menu, with the players and the ball of the game */
+
+:root {
+  --md-primary-fg-color: #c86464;
+  --md-primary-fg-color--light: #FF9090;
+  --md-primary-fg-color--dark: #6464c8;
+  --md-primary-bg-color: #000;
+  --md-primary-bg-color--light: #000000b3;
+  --md-accent-fg-color: #a00000;
+}
+
+.md-header,
+.md-footer,
+.md-footer-meta {
+  background: linear-gradient(to right, #FF9090, #9090FF);
+  color: #000;
+}
+
+.md-header {
+  border-bottom: 0.2rem solid #000;
+}
+
+.md-footer__link,
+.md-footer__direction,
+.md-footer-meta.md-typeset a,
+.md-copyright,
+.md-copyright a,
+.md-copyright__highlight {
+  color: #000 !important;
+}
+
+.md-nav__item .md-nav__link--active,
+.md-nav__link:is(:focus, :hover),
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button) {
+  color: #a00000;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button):hover {
+  color: #0000c0;
+}
+
+/* The page title has both players. Point at it and these boenk */
+.md-typeset h1 {
+  position: relative;
+  color: #222;
+  min-height: 1.6rem;
+  padding-left: 5.2rem;
+}
+
+.md-typeset h1::before,
+.md-typeset h1::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: no-repeat center / contain;
+}
+
+.md-typeset h1::before {
+  left: 0;
+  background-image: url("../sprites/PlayerRed.png");
+}
+
+.md-typeset h1::after {
+  left: 3rem;
+  background-image: url("../sprites/PlayerBlue.png");
+}
+
+@keyframes boenk-red {
+  50% { transform: translateX(0.7rem); }
+}
+
+@keyframes boenk-blue {
+  50% { transform: translateX(-0.7rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .md-typeset h1:hover::before {
+    animation: boenk-red 0.6s linear infinite;
+  }
+
+  .md-typeset h1:hover::after {
+    animation: boenk-blue 0.6s linear infinite;
+  }
+}
+
+.md-typeset h2 {
+  border-bottom: 0.15rem solid;
+  border-image: linear-gradient(to right, #FF9090, #9090FF) 1;
+}
+
+/* Lists have balls as bullets */
+.md-typeset ul:not([class]) > li {
+  list-style: none;
+  position: relative;
+}
+
+.md-typeset ul:not([class]) > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05rem;
+  top: 0.25em;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: url("../sprites/Human.png") no-repeat center / contain;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #000;
+  color: #fff;
+}

@@ -51,3 +51,11 @@ qtlogo.svg
 /docs/game/
 /site/
 itch_build
+/docs/boenken.deb
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/boenken/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars

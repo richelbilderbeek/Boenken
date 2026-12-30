@@ -15,3 +15,8 @@ io
 Devlog
 devlog
 itchio
+GPL
+GoatCounter
+github
+https
+richelbilderbeek

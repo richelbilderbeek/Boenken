@@ -3,6 +3,7 @@
 
 
 
+#include <memory>
 #include "qthideandshowdialog.h"
 #include "boenkenarenasettings.h"
 
@@ -35,7 +36,7 @@ public:
   ArenaSettings GetSettings() const noexcept;
 
 private:
-  Ui::QtBoenkenArenaDialog *ui;
+  std::unique_ptr<Ui::QtBoenkenArenaDialog> ui;
 };
 
 } //~namespace bnkn

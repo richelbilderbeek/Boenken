@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Boenken
+GenericName=Soccer and billiards game
+Comment=Get the ball in the goal of the other player
+Exec=/usr/games/boenken
+Icon=boenken
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=soccer;billiards;ball;

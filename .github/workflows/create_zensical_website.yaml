@@ -16,6 +16,7 @@ on:
       - '*.pro'
       - '*.qrc'
       - '*.ui'
+      - 'debian/**'
       - 'docs/**'
       - zensical.toml
 
@@ -46,6 +47,10 @@ jobs:
           name: boenken_windows
           path: boenken_windows
       - run: zip -r docs/boenken_windows.zip boenken_windows
+      - uses: actions/download-artifact@v4
+        with:
+          name: boenken_debian
+          path: docs
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x

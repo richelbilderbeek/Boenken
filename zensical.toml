@@ -9,10 +9,16 @@ extra_javascript = [
   "javascripts/goatcounter.js",
 ]
 
+# The theme of the website matches the theme of the game
+extra_css = [
+  "stylesheets/boenken.css",
+]
+
 nav = [
   { "Start" = "README.md"},
   "play.md",
   { "Screenshots" = "screenshots.md" },
+  { "Requirements" = "requirements.md" },
   { "History" = "history.md" },
   { "Devlog" = "devlog.md" },
 ]
@@ -20,7 +26,7 @@ nav = [
 [project.theme]
 # https://zensical.org/docs/setup/basics/?h=theme#theme-variant
 variant = "classic"
-palette.primary = "green"
+palette.primary = "custom"
 
 favicon = "logo.png"
 logo = "logo.png"

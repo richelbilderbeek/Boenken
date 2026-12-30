@@ -3,6 +3,8 @@
 
 #include "qtboenkenmenudialog.h"
 
+#include <memory>
+
 #include <cassert>
 #include <cmath>
 
@@ -26,10 +28,10 @@
 
 ribi::bnkn::QtMenuDialog::QtMenuDialog(QWidget *parent)
   : QtHideAndShowDialog(parent),
-    ui(new Ui::QtBoenkenMenuDialog),
-    m_controls{new QtControlsDialog(this)},
-    m_players{new QtPlayersDialog(this)},
-    m_arena{new QtArenaDialog(this)}
+    ui(std::make_unique<Ui::QtBoenkenMenuDialog>()),
+    m_controls{std::make_unique<QtControlsDialog>(this).release()},
+    m_players{std::make_unique<QtPlayersDialog>(this).release()},
+    m_arena{std::make_unique<QtArenaDialog>(this).release()}
 {
   ui->setupUi(this);
   QObject::connect(ui->button_set_controls,SIGNAL(clicked(bool)),this,SLOT(onControlsClick()));
@@ -44,10 +46,8 @@ ribi::bnkn::QtMenuDialog::QtMenuDialog(QWidget *parent)
 #endif
 }
 
-ribi::bnkn::QtMenuDialog::~QtMenuDialog() noexcept
-{
-  delete ui;
-}
+//Defined here, as only here the complete type of the user interface is known
+ribi::bnkn::QtMenuDialog::~QtMenuDialog() noexcept = default;
 
 std::vector<ribi::bnkn::SpritePlayer> ribi::bnkn::CreatePlayers(
   const ArenaSettings& a)
@@ -224,14 +224,14 @@ void ribi::bnkn::QtMenuDialog::onStartClick()
   const std::vector<SpriteBall> balls{CreateBalls(a)};
   const std::vector<SpriteNonMoving> obstacles{CreateObstacles(a)};
   const Game b{a,c,players,balls,obstacles};
-  QtMainDialog * const d{new QtMainDialog(b, this)};
+  QtMainDialog * const d{std::make_unique<QtMainDialog>(b, this).release()};
   d->setAttribute(Qt::WA_DeleteOnClose);
   this->ShowChild(d);
 }
 
 void ribi::bnkn::QtMenuDialog::onAboutClick()
 {
-  QMessageBox * const box{new QMessageBox(this)};
+  QMessageBox * const box{std::make_unique<QMessageBox>(this).release()};
   box->setAttribute(Qt::WA_DeleteOnClose);
   box->setWindowTitle("About Boenken");
   box->setTextFormat(Qt::RichText);
@@ -255,7 +255,7 @@ void ribi::bnkn::QtMenuDialog::onAboutClick()
 
 std::string ribi::bnkn::GetVersion() noexcept
 {
-  return "6.0";
+  return "6.1";
 }
 
 std::vector<std::string> ribi::bnkn::GetVersionHistory() noexcept
@@ -280,5 +280,6 @@ std::vector<std::string> ribi::bnkn::GetVersionHistory() noexcept
     "2026-11-11: version 6.0: port to Qt 6, "
       "without dependencies on other repositories, "
       "playable online as WebAssembly",
+    "2026-12-30: version 6.1: added a Debian package",
   };
 }

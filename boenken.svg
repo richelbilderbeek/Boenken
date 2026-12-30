@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<!-- The icon of the game: the red player and the ball -->
+<defs>
+<radialGradient id="red"><stop offset="0"/><stop offset="1" stop-color="#f00"/></radialGradient>
+<radialGradient id="green"><stop offset="0"/><stop offset="1" stop-color="#0f0"/></radialGradient>
+</defs>
+<circle cx="24" cy="38" r="22" fill="url(#red)"/>
+<path d="M24 38L40 24" stroke="#fff" stroke-width="4"/>
+<circle cx="50" cy="14" r="12" fill="url(#green)"/>
+</svg>

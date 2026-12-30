@@ -3,6 +3,8 @@
 
 #include "qtboenkenmaindialog.h"
 
+#include <memory>
+
 #include <cassert>
 #include <cstdlib>
 
@@ -22,10 +24,10 @@ ribi::bnkn::QtMainDialog::QtMainDialog(
   QWidget *parent
 )
   : QtHideAndShowDialog(parent),
-    ui(new Ui::QtBoenkenMainDialog),
+    ui(std::make_unique<Ui::QtBoenkenMainDialog>()),
     m_background{game.getWidth(),game.getHeight()},
-    m_timer{new QTimer(this)},
-    m_timer_countdown{new QTimer(this)},
+    m_timer{std::make_unique<QTimer>(this).release()},
+    m_timer_countdown{std::make_unique<QTimer>(this).release()},
     m_game{game},
     m_verbose{false}
 {
@@ -63,7 +65,6 @@ ribi::bnkn::QtMainDialog::~QtMainDialog() noexcept
 {
   m_timer->stop();
   m_timer_countdown->stop();
-  delete ui;
 }
 
 void ribi::bnkn::QtMainDialog::paintEvent(QPaintEvent*)

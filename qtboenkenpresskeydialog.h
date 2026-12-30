@@ -24,6 +24,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 
 
+#include <memory>
 #include "qthideandshowdialog.h"
 
 
@@ -52,7 +53,7 @@ protected:
   void keyPressEvent(QKeyEvent * e);
 
 private:
-  Ui::QtBoenkenPressKeyDialog *ui;
+  std::unique_ptr<Ui::QtBoenkenPressKeyDialog> ui;
   int m_key;
 };
 

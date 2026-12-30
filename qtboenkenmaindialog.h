@@ -1,6 +1,7 @@
 #ifndef QTBOENKENMAINDIALOG_H
 #define QTBOENKENMAINDIALOG_H
 
+#include <memory>
 #include <vector>
 
 
@@ -38,7 +39,7 @@ protected:
 
 private:
   //UI
-  Ui::QtBoenkenMainDialog *ui;
+  std::unique_ptr<Ui::QtBoenkenMainDialog> ui;
   //Graphics
   QPixmap m_background;
   //Other Qthings

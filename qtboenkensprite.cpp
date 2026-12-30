@@ -199,8 +199,7 @@ void ribi::bnkn::DoPerfectElasticCollision(
 double ribi::bnkn::GetAngleClockScreen(const double dx, const double dy) noexcept
 {
   const double tau{2.0 * pi()};
-  double angle{std::fmod(pi() - std::atan2(dx, dy), tau)};
-  if (angle < 0.0) angle += tau;
+  const double angle{std::fmod(pi() - std::atan2(dx, dy), tau)};
   assert(angle >= 0.0);
   assert(angle < tau);
   return angle;

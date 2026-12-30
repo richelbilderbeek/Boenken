@@ -1,0 +1,20 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+%:
+	dh $@ --buildsystem=qmake6
+
+# There is also a project file for the tests
+override_dh_auto_configure:
+	dh_auto_configure -- Boenken.pro
+
+override_dh_auto_install:
+	install -D boenken debian/boenken/usr/games/boenken
+	install -D -m 644 debian/boenken.desktop debian/boenken/usr/share/applications/boenken.desktop
+	install -D -m 644 boenken.svg debian/boenken/usr/share/icons/hicolor/scalable/apps/boenken.svg
+
+# Some systems name the same Qt libraries with t64, others without: accept both
+override_dh_shlibdeps:
+	dh_shlibdeps
+	sed -i -E "s/(libqt6[a-z]+6)t64( \([^)]*\))/\1t64\2 | \1\2/g" debian/boenken.substvars

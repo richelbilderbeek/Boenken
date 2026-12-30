@@ -6,7 +6,7 @@
 [![check_links](https://github.com/richelbilderbeek/Boenken/actions/workflows/check_links.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/Boenken/actions/workflows/check_links.yaml)
 [![Check Markdown](https://github.com/richelbilderbeek/Boenken/actions/workflows/check_markdown.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/Boenken/actions/workflows/check_markdown.yaml)
 [![Check spelling](https://github.com/richelbilderbeek/Boenken/actions/workflows/check_spelling.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/Boenken/actions/workflows/check_spelling.yaml)
-[![codecov](https://codecov.io/gh/richelbilderbeek/Boenken/branch/main/graph/badge.svg)](https://codecov.io/gh/richelbilderbeek/Boenken)
+[![codecov](https://codecov.io/gh/richelbilderbeek/Boenken/branch/main/graph/badge.svg)](https://app.codecov.io/gh/richelbilderbeek/Boenken/tree/main)
 [![Create Zensical website](https://github.com/richelbilderbeek/Boenken/actions/workflows/create_zensical_website.yaml/badge.svg?branch=main)](https://github.com/richelbilderbeek/Boenken/actions/workflows/create_zensical_website.yaml)
 
 <!-- markdownlint-enable MD013 -->
@@ -26,12 +26,19 @@ qmake Boenken.pro
 make
 ```
 
+To build the Debian package, on Debian or Ubuntu:
+
+```bash
+sudo apt install build-essential debhelper qt6-base-dev
+dpkg-buildpackage --build=binary --no-sign
+```
+
 To build the WebAssembly version, do the same with the `qmake` of
 Qt for WebAssembly and the matching version of Emscripten.
 [build_game.yaml](.github/workflows/build_game.yaml)
-shows which versions are used and builds the Linux, Windows and WebAssembly versions.
+shows which versions are used and builds the Linux, Debian, Windows and WebAssembly versions.
 [create_zensical_website.yaml](.github/workflows/create_zensical_website.yaml)
-puts the WebAssembly and Windows versions on the website.
+puts the WebAssembly, Debian and Windows versions on the website.
 
 ## I want to contribute
 

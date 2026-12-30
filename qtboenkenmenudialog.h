@@ -1,6 +1,7 @@
 #ifndef QTBOENKENMENUDIALOG_H
 #define QTBOENKENMENUDIALOG_H
 
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -39,7 +40,7 @@ public:
   ~QtMenuDialog() noexcept;
 
 private:
-  Ui::QtBoenkenMenuDialog *ui;
+  std::unique_ptr<Ui::QtBoenkenMenuDialog> ui;
   QtControlsDialog * const m_controls;
   QtPlayersDialog * const m_players;
   QtArenaDialog * const m_arena;

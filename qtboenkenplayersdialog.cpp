@@ -29,7 +29,7 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 ribi::bnkn::QtPlayersDialog::QtPlayersDialog(QWidget *parent) :
     QtHideAndShowDialog(parent),
-    ui(new Ui::QtBoenkenPlayersDialog)
+    ui(std::make_unique<Ui::QtBoenkenPlayersDialog>())
 {
   ui->setupUi(this);
   QObject::connect(
@@ -40,7 +40,5 @@ ribi::bnkn::QtPlayersDialog::QtPlayersDialog(QWidget *parent) :
   );
 }
 
-ribi::bnkn::QtPlayersDialog::~QtPlayersDialog() noexcept
-{
-  delete ui;
-}
+//Defined here, as only here the complete type of the user interface is known
+ribi::bnkn::QtPlayersDialog::~QtPlayersDialog() noexcept = default;

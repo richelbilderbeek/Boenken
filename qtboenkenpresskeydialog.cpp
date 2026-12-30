@@ -32,16 +32,14 @@ along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 ribi::bnkn::QtPressKeyDialog::QtPressKeyDialog(QWidget *parent) :
   QtHideAndShowDialog(parent),
-  ui(new Ui::QtBoenkenPressKeyDialog),
+  ui(std::make_unique<Ui::QtBoenkenPressKeyDialog>()),
   m_key(0)
 {
   ui->setupUi(this);
 }
 
-ribi::bnkn::QtPressKeyDialog::~QtPressKeyDialog() noexcept
-{
-  delete ui;
-}
+//Defined here, as only here the complete type of the user interface is known
+ribi::bnkn::QtPressKeyDialog::~QtPressKeyDialog() noexcept = default;
 
 void ribi::bnkn::QtPressKeyDialog::keyPressEvent(QKeyEvent * e)
 {

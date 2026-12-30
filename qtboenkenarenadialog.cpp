@@ -12,16 +12,14 @@
 
 ribi::bnkn::QtArenaDialog::QtArenaDialog(QWidget *parent) noexcept :
     QtHideAndShowDialog(parent),
-    ui(new Ui::QtBoenkenArenaDialog)
+    ui(std::make_unique<Ui::QtBoenkenArenaDialog>())
 {
   ui->setupUi(this);
   QObject::connect(ui->button_done,SIGNAL(clicked(bool)),this,SLOT(close()));
 }
 
-ribi::bnkn::QtArenaDialog::~QtArenaDialog() noexcept
-{
-  delete ui;
-}
+//Defined here, as only here the complete type of the user interface is known
+ribi::bnkn::QtArenaDialog::~QtArenaDialog() noexcept = default;
 
 ///The purpose of QtBoenkenArenaDialog is to create
 ///an ArenaSettings
