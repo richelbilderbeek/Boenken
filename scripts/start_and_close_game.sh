@@ -5,7 +5,7 @@
 #
 # Usage, for example without a screen:
 #
-#   xvfb-run ./scripts/start_and_close_game.sh ./boenken "Boenkenulator"
+#   xvfb-run ./scripts/start_and_close_game.sh ./boenken "Boenken"
 
 game="$1"
 window_title="$2"

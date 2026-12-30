@@ -54,7 +54,7 @@ jobs:
           make --silent -j$(nproc)
 
       - name: Start the game and close its window, after which it must stop normally
-        run: xvfb-run --auto-servernum ./scripts/start_and_close_game.sh ./boenken "Boenkenulator"
+        run: xvfb-run --auto-servernum ./scripts/start_and_close_game.sh ./boenken "Boenken"
 
       # Exclude the branches in which an assert fails: these cannot happen.
       # Exclude the branches that the compiler adds for when a library throws
